@@ -166,17 +166,12 @@
           </div>
 
           <div class="relative w-56 h-56 sm:w-72 sm:h-72 rounded-full overflow-hidden border-4 border-white dark:border-slate-900 bg-gradient-to-br from-slate-800 to-slate-900 flex flex-col items-center justify-center text-center shadow-2xl">
-            <img id="profile-photo-img" src="" alt="Profile Photo" class="hidden w-full h-full object-cover" />
+            <img id="profile-photo-img" src="" alt="Abhay Pratap Singh" class="hidden w-full h-full object-cover" />
             <div id="profile-placeholder" class="flex flex-col items-center justify-center p-5">
               <div id="placeholder-initials" class="w-20 h-20 rounded-full bg-gradient-to-br from-sky-500 to-blue-700 text-white flex items-center justify-center text-2xl font-extrabold shadow-lg mb-3">AP</div>
               <p id="placeholder-name" class="text-xs font-semibold text-slate-200">Abhay Pratap Singh</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">Add your photo below</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Flutter &amp; IoT Lead</p>
             </div>
-            <label for="photo-upload-input" class="absolute bottom-3 px-3 py-1.5 rounded-full bg-slate-950/80 hover:bg-sky-600 text-white text-[11px] font-semibold cursor-pointer flex items-center gap-1.5 border border-white/15 transition-colors shadow-md">
-              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-              <span id="photo-btn-label">Upload Photo</span>
-            </label>
-            <input id="photo-upload-input" type="file" accept="image/*" class="hidden" />
           </div>
 
           <div class="float-slow absolute -top-1 -right-2 sm:right-0 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-white">
@@ -373,6 +368,7 @@
         github: 'https://github.com/abhaypratap30',
         linkedin: 'https://linkedin.com/in/abhay-pratap-singh-887736275',
         summary: 'Flutter Developer with 3 years of experience designing and shipping production Android and iOS applications, including hardware-connected apps over BLE, MQTT, Wi-Fi and GSM. Currently leading a team of 6 Flutter developers as Software Team Lead at Oxymora Technology — owning sprint planning, code reviews, client communication and hiring — while remaining hands-on across the full app lifecycle from build through Play Store and App Store release.',
+        photoUrl: './profile.jpg',
         photoDataUrl: ''
       },
       fields: [
@@ -675,15 +671,18 @@
 
       const img = document.getElementById('profile-photo-img');
       const placeholder = document.getElementById('profile-placeholder');
-      if (p.photoDataUrl) {
-        img.src = p.photoDataUrl;
+      const photoSrc = p.photoDataUrl || p.photoUrl || '';
+      img.onerror = () => {
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      };
+      if (photoSrc) {
+        img.src = photoSrc;
         img.classList.remove('hidden');
         placeholder.classList.add('hidden');
-        document.getElementById('photo-btn-label').textContent = 'Change Photo';
       } else {
         img.classList.add('hidden');
         placeholder.classList.remove('hidden');
-        document.getElementById('photo-btn-label').textContent = 'Upload Photo';
       }
       document.getElementById('nav-project-count').textContent = siteData.projects.length;
     }
@@ -959,9 +958,22 @@
       showToast('Email copied: ' + text);
     }
 
+    async function syncFromDataJson() {
+      try {
+        const res = await fetch('./data.json?v=' + Date.now());
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && remote.profile && Array.isArray(remote.projects)) {
+          siteData = remote;
+          renderAll();
+        }
+      } catch (e) {}
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('year').textContent = new Date().getFullYear();
       renderAll();
+      syncFromDataJson();
 
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -970,19 +982,7 @@
       }, { threshold: 0.08 });
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-      // Profile Photo Upload
-      document.getElementById('photo-upload-input').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          siteData.profile.photoDataUrl = ev.target.result;
-          saveSiteData();
-          renderProfile();
-          showToast('Profile photo saved!');
-        };
-        reader.readAsDataURL(file);
-      });
+
 
       // Navigation
       document.querySelectorAll('.nav-view-btn, .mobile-view-btn').forEach(btn => {
