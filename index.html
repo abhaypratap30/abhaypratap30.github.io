@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhay Pratap Singh — Flutter Developer &amp; Software Team Lead</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { navy: '#1F3864', accent: '#2E75B6' }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .glass-card { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes pageSlideIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .page-enter { animation: pageSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-slow { animation: floatSlow 4s ease-in-out infinite; }
+    .float-delay { animation: floatSlow 4.5s ease-in-out 1.2s infinite; }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-ring { animation: spinSlow 14s linear infinite; }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop { animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .showcase-band .band-content {
+      opacity: 0; transform: translateX(36px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .showcase-band .band-device {
+      opacity: 0; transform: translateY(36px) scale(0.96);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+    }
+    .showcase-band.band-visible .band-content,
+    .showcase-band.band-visible .band-device { opacity: 1; transform: translate(0, 0) scale(1); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased overflow-x-hidden">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 px-4 py-3 text-sm font-semibold shadow-xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+    <span id="toast-msg">Done!</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 glass-card">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button type="button" id="logo-home-btn" class="flex items-center gap-2.5 font-bold text-lg tracking-tight text-slate-900 dark:text-white shrink-0">
+        <span id="nav-initials" class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-blue-700 text-white flex items-center justify-center text-sm font-extrabold shadow-sm">AP</span>
+        <span id="nav-brand-name">Abhay Pratap</span>
+      </button>
+
+      <!-- Primary Navigation -->
+      <nav class="hidden md:flex items-center gap-1.5 text-sm font-medium">
+        <button type="button" data-view="home" class="nav-view-btn px-3.5 py-1.5 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 font-semibold transition-colors">Overview</button>
+        <a href="#fields" class="home-anchor px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Fields</a>
+        <a href="#experience" class="home-anchor px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Experience</a>
+        <button type="button" data-view="projects" class="nav-view-btn px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 font-semibold transition-colors flex items-center gap-1.5">
+          <span>Projects</span>
+          <span id="nav-project-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400">12</span>
+        </button>
+        <a href="#contact" class="home-anchor px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300 transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <button type="button" id="header-hire-btn" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition-colors shadow-sm">
+          Hire Me
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 px-4 py-3 space-y-1.5 bg-white dark:bg-slate-950">
+      <button type="button" data-view="home" class="mobile-view-btn w-full text-left py-2 px-2 rounded-lg text-sm font-semibold text-sky-600 dark:text-sky-400">Overview</button>
+      <a href="#fields" class="mobile-anchor block py-2 px-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Fields</a>
+      <a href="#experience" class="mobile-anchor block py-2 px-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Experience</a>
+      <button type="button" data-view="projects" class="mobile-view-btn w-full text-left py-2 px-2 rounded-lg text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-900">Projects Showcase</button>
+      <a href="#contact" class="mobile-anchor block py-2 px-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: DYNAMIC OVERVIEW / HOME PAGE                      -->
+  <!-- ========================================================= -->
+  <main id="home-view" class="max-w-6xl mx-auto px-4 sm:px-6 page-enter">
+    <!-- 1. HERO -->
+    <section id="about" class="py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 order-2 lg:order-1">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="hero-location">Jaipur, Rajasthan (Open to Relocate)</span>
+        </div>
+
+        <h1 id="hero-name" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+          Abhay Pratap Singh
+        </h1>
+        <p id="hero-tagline" class="mt-3 text-base sm:text-xl font-semibold text-sky-600 dark:text-sky-400"></p>
+        <p id="hero-summary" class="mt-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+        <div class="mt-5 flex flex-wrap gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-sky-500"></i> <span id="hero-phone"></span></span>
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-sky-500"></i> <span id="hero-email"></span></span>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <button type="button" id="hero-projects-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm shadow-lg shadow-sky-600/20 transition-all hover:-translate-y-0.5">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+            Explore App &amp; Web Previews
+          </button>
+          <a id="hero-github-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-sky-500 font-semibold text-sm transition-colors">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            GitHub
+          </a>
+          <a id="hero-linkedin-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-sky-500 font-semibold text-sm transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+            LinkedIn
+          </a>
+          <button id="copy-email-hero" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-sky-500 font-semibold text-sm transition-colors">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            Copy Email
+          </button>
+        </div>
+      </div>
+
+      <!-- Professional Photo Frame -->
+      <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+        <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-sky-500 via-blue-600 to-emerald-400 opacity-30 blur-xl"></div>
+          <div class="absolute inset-1 rounded-full bg-gradient-to-tr from-sky-500 via-indigo-500 to-emerald-400 p-1 spin-ring">
+            <div class="w-full h-full rounded-full bg-slate-50 dark:bg-slate-950"></div>
+          </div>
+
+          <div class="relative w-56 h-56 sm:w-72 sm:h-72 rounded-full overflow-hidden border-4 border-white dark:border-slate-900 bg-gradient-to-br from-slate-800 to-slate-900 flex flex-col items-center justify-center text-center shadow-2xl">
+            <img id="profile-photo-img" src="" alt="Profile Photo" class="hidden w-full h-full object-cover" />
+            <div id="profile-placeholder" class="flex flex-col items-center justify-center p-5">
+              <div id="placeholder-initials" class="w-20 h-20 rounded-full bg-gradient-to-br from-sky-500 to-blue-700 text-white flex items-center justify-center text-2xl font-extrabold shadow-lg mb-3">AP</div>
+              <p id="placeholder-name" class="text-xs font-semibold text-slate-200">Abhay Pratap Singh</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Add your photo below</p>
+            </div>
+            <label for="photo-upload-input" class="absolute bottom-3 px-3 py-1.5 rounded-full bg-slate-950/80 hover:bg-sky-600 text-white text-[11px] font-semibold cursor-pointer flex items-center gap-1.5 border border-white/15 transition-colors shadow-md">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+              <span id="photo-btn-label">Upload Photo</span>
+            </label>
+            <input id="photo-upload-input" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <div class="float-slow absolute -top-1 -right-2 sm:right-0 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-white">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+            Flutter &amp; Dart
+          </div>
+          <div class="float-delay absolute bottom-12 -left-4 sm:-left-8 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-white">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            IoT • BLE • MQTT
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FIELDS I WORK IN -->
+    <section id="fields" class="py-12 border-t border-slate-200 dark:border-slate-800/80 reveal">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">What I Do</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Fields &amp; Expertise</h2>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">End-to-end engineering across mobile platforms, connected hardware, web &amp; cloud deployments</p>
+      </div>
+      <div id="fields-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 3. PROJECTS SUMMARY -->
+    <section id="summary" class="py-12 border-t border-slate-200 dark:border-slate-800/80 reveal">
+      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-slate-50 to-sky-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-sky-950/30 p-6 sm:p-10">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Track Record</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Projects Delivered &amp; Categories</h2>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
+              Built and shipped 12+ mobile and web projects across IoT automation, robotics, enterprise CRMs, e-commerce, and live mobility.
+            </p>
+          </div>
+          <button type="button" id="summary-projects-btn" class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm shadow-md transition-all hover:-translate-y-0.5">
+            Open Projects Showcase
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="summary-stats-grid" class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 4. WORK & PREVIOUS EXPERIENCE -->
+    <section id="experience" class="py-12 border-t border-slate-200 dark:border-slate-800/80 reveal">
+      <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Career Journey</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1 mb-8">Work &amp; Previous Experience</h2>
+      <div id="experience-list" class="space-y-6"></div>
+    </section>
+
+    <!-- 5. CORE SKILLS -->
+    <section id="skills" class="py-12 border-t border-slate-200 dark:border-slate-800/80 reveal">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">Technical Skills</h2>
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section id="contact" class="py-12 border-t border-slate-200 dark:border-slate-800/80 mb-10 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Get In Touch</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Let's Work Together</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Looking for a Flutter Team Lead or Senior Flutter / IoT Mobile Developer? Reach out directly via email, phone, or LinkedIn.
+          </p>
+          <div class="mt-6 space-y-3">
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
+              <div class="flex items-center gap-3 min-w-0">
+                <i data-lucide="mail" class="w-5 h-5 text-sky-500 shrink-0"></i>
+                <a id="contact-email-link" href="mailto:work.abhaypratap@gmail.com" class="text-sm font-medium truncate hover:text-sky-500">work.abhaypratap@gmail.com</a>
+              </div>
+              <button id="copy-email-contact" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-sky-500/20 text-slate-700 dark:text-slate-300 shrink-0">Copy</button>
+            </div>
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
+              <div class="flex items-center gap-3">
+                <i data-lucide="phone" class="w-5 h-5 text-sky-500 shrink-0"></i>
+                <a id="contact-phone-link" href="tel:+919057266406" class="text-sm font-medium hover:text-sky-500">+91 9057266406</a>
+              </div>
+              <span id="contact-location-label" class="text-xs text-slate-400">Jaipur, India</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="contact-form" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Send a Quick Message</h3>
+          <div>
+            <label for="sender-name" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Your Name</label>
+            <input id="sender-name" type="text" required placeholder="e.g. Rahul Sharma" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label for="sender-subject" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Subject</label>
+            <input id="sender-subject" type="text" required placeholder="Flutter Role / Project Inquiry" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label for="sender-msg" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Message</label>
+            <textarea id="sender-msg" rows="3" required placeholder="Hi Abhay, I'd like to discuss..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+          </div>
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition-colors">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            Compose Email
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: COLOR-BLOCKED PORTFOLIO SHOWCASE                  -->
+  <!-- ========================================================= -->
+  <section id="projects-view" class="hidden w-full">
+    <div class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-[#13294B] to-slate-950 text-white py-14 sm:py-20 px-4 text-center">
+      <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,_#38BDF8_0%,_transparent_60%)]"></div>
+      <div class="relative max-w-3xl mx-auto">
+        <button type="button" id="back-to-home-btn" class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-white mb-4 transition-colors">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          Back to Overview
+        </button>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">My Portfolio</h1>
+        <p class="mt-3 text-sm sm:text-base text-slate-300">
+          Production Android &amp; iOS applications, IoT &amp; robotics platforms, and responsive web experiences.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <button type="button" id="portfolio-get-started-btn" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold shadow-lg transition-colors">
+            Get Started
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Square Category Filter Cards -->
+    <div class="bg-white dark:bg-slate-950 py-8 px-4 border-b border-slate-200 dark:border-slate-800">
+      <div id="project-filters" class="max-w-xl mx-auto grid grid-cols-3 gap-3 sm:gap-5">
+        <button type="button" data-filter="all" class="filter-btn flex flex-col items-center justify-center gap-2 p-4 sm:p-5 rounded-xl bg-sky-600 text-white shadow-md transition-all">
+          <i data-lucide="layout-grid" class="w-6 h-6"></i>
+          <span class="text-xs sm:text-sm font-semibold">All</span>
+        </button>
+        <button type="button" data-filter="mobile" class="filter-btn flex flex-col items-center justify-center gap-2 p-4 sm:p-5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-sky-500 transition-all">
+          <i data-lucide="smartphone" class="w-6 h-6"></i>
+          <span class="text-xs sm:text-sm font-semibold">Application</span>
+        </button>
+        <button type="button" data-filter="web" class="filter-btn flex flex-col items-center justify-center gap-2 p-4 sm:p-5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-sky-500 transition-all">
+          <i data-lucide="monitor" class="w-6 h-6"></i>
+          <span class="text-xs sm:text-sm font-semibold">Website</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="showcase-bands-container" class="w-full"></div>
+  </section>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    © <span id="year"></span> <span id="footer-name">Abhay Pratap Singh</span> • Flutter Developer &amp; Software Team Lead (abhaypratap30.github.io)
+  </footer>
+
+  <!-- Full Details Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="modal-pop max-w-2xl w-full max-h-[88vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-company" class="text-xs font-semibold text-sky-600 dark:text-sky-400"></span>
+            <span id="modal-role" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"></span>
+          </div>
+          <h3 id="modal-title" class="text-xl font-bold text-slate-900 dark:text-white mt-1"></h3>
+        </div>
+        <button id="close-modal" type="button" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-preview-wrap" class="mt-4"></div>
+      <p id="modal-desc" class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div class="mt-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Key Features &amp; Contributions</h4>
+        <ul id="modal-bullets" class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5"></ul>
+      </div>
+      <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Technologies Used</h4>
+        <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'abhay_portfolio_cms_v1';
+
+    const DEFAULT_DATA = {
+      profile: {
+        name: 'Abhay Pratap Singh',
+        tagline: 'Flutter Developer  •  Software Team Lead  •  IoT Mobile Application Developer',
+        location: 'Jaipur, Rajasthan (Open to Relocate)',
+        phone: '+91 9057266406',
+        email: 'work.abhaypratap@gmail.com',
+        github: 'https://github.com/abhaypratap30',
+        linkedin: 'https://linkedin.com/in/abhay-pratap-singh-887736275',
+        summary: 'Flutter Developer with 3 years of experience designing and shipping production Android and iOS applications, including hardware-connected apps over BLE, MQTT, Wi-Fi and GSM. Currently leading a team of 6 Flutter developers as Software Team Lead at Oxymora Technology — owning sprint planning, code reviews, client communication and hiring — while remaining hands-on across the full app lifecycle from build through Play Store and App Store release.',
+        photoDataUrl: ''
+      },
+      fields: [
+        { id: 'f1', title: 'Flutter, Android & iOS Apps', desc: 'Production cross-platform mobile apps using Dart, Provider, Riverpod, GetX & BLoC — from UI to store release.', icon: 'smartphone', color: 'sky' },
+        { id: 'f2', title: 'IoT, Robotics & Hardware', desc: 'Hardware-linked apps over BLE, MQTT, Wi-Fi, GSM & USB Serial for ESP32, Arduino, sensors & cameras.', icon: 'cpu', color: 'emerald' },
+        { id: 'f3', title: 'Websites & Web Consoles', desc: 'Responsive web apps, portfolio sites, and companion web workspaces with clean modern UI/UX.', icon: 'layout', color: 'indigo' },
+        { id: 'f4', title: 'Server, APIs & Deployment', desc: '100+ REST APIs, Sockets/WebSockets, Firebase suite, plus Google Play & Apple App Store deployments.', icon: 'cloud', color: 'amber' },
+        { id: 'f5', title: 'Payments, Maps & Security', desc: 'Razorpay & PhonePe gateways, Google Maps live tracking, QR scanning, deep linking & biometric auth.', icon: 'credit-card', color: 'rose' },
+        { id: 'f6', title: 'Team Leadership & Hiring', desc: 'Leading 6 Flutter developers, sprint planning, PR code reviews, client calls & 25+ technical interviews.', icon: 'users', color: 'purple' }
+      ],
+      experience: [
+        {
+          id: 'exp1',
+          company: 'OXYMORA TECHNOLOGY PVT. LTD.',
+          badge: 'Current • Oct 2024 – Present',
+          roles: [
+            {
+              title: 'Software Team Lead / Flutter Developer',
+              dates: 'September 2025 – Present',
+              bullets: [
+                'Leading a team of 6 Flutter developers — assigning tasks, reviewing pull requests, and tracking sprint progress.',
+                'Run sprint planning and client calls, and mentor junior developers on code structure and Flutter best practices.',
+                'Interviewed 25+ candidates for Flutter developer roles as part of team hiring.',
+                'Maintain 5 applications in production, covering bug fixes, OS-version updates, and store policy changes.',
+                'Took 4 Android and 4 iOS apps through release, including store listing setup and review resubmissions on Google Play and the App Store.'
+              ]
+            },
+            {
+              title: 'Flutter Developer',
+              dates: 'October 2024 – August 2025',
+              bullets: [
+                'Built IoT-connected features using BLE, MQTT, Wi-Fi, and GSM modules, along with camera and sensor integration for hardware-linked apps.',
+                'Integrated 100+ REST APIs across projects, along with Socket and WebSocket connections for real-time data.',
+                'Set up Firebase Authentication, Cloud Firestore, Realtime Database, and Cloud Messaging for login, data sync, and push notifications.',
+                'Added Razorpay and PhonePe payment gateways, Google Maps, QR scanning, and biometric login depending on project requirements.',
+                'Implemented deep linking, background services, local notifications, in-app updates, file upload, and video playback.'
+              ]
+            }
+          ]
+        },
+        {
+          id: 'exp2',
+          company: 'INVENTCOLABS INFOTECH PVT. LTD.',
+          badge: 'Previous • Dec 2023 – Sep 2024',
+          roles: [
+            {
+              title: 'Flutter Developer',
+              dates: 'March 2024 – September 2024',
+              bullets: [
+                'Built and maintained Flutter applications for Android and iOS, from UI screens through to release builds.',
+                'Integrated Firebase Authentication and Cloud Firestore, along with REST APIs, for app data and user accounts.',
+                'Fixed reported bugs and worked on performance issues such as slow list rendering and high memory usage.',
+                'Worked in two-week sprints, taking part in daily stand-ups and sprint reviews with the team.'
+              ]
+            },
+            {
+              title: 'Flutter Developer Intern',
+              dates: 'December 2023 – March 2024',
+              bullets: [
+                'Assisted in building and testing Flutter UI screens for Android and iOS applications.',
+                'Supported release builds and store submission preparation for both Android and iOS.',
+                'Took part in daily stand-ups and code reviews as part of the development team.'
+              ]
+            }
+          ]
+        }
+      ],
+      skills: [
+        { id: 's1', title: 'Mobile Development', icon: 'smartphone', items: ['Flutter', 'Dart', 'Java'] },
+        { id: 's2', title: 'State Management', icon: 'git-branch', items: ['Provider', 'Riverpod', 'GetX', 'BLoC'] },
+        { id: 's3', title: 'Firebase', icon: 'flame', items: ['Authentication', 'Cloud Firestore', 'Realtime Database', 'Cloud Messaging (FCM)'] },
+        { id: 's4', title: 'Networking & Real-Time', icon: 'globe', items: ['REST API', 'Socket', 'WebSocket'] },
+        { id: 's5', title: 'IoT & Connectivity', icon: 'cpu', items: ['BLE', 'MQTT', 'Wi-Fi', 'GSM', 'Camera Integration', 'Sensor Integration'] },
+        { id: 's6', title: 'App Features', icon: 'sparkles', items: ['Google Maps', 'Razorpay', 'PhonePe', 'Deep Linking', 'QR Scanning', 'Biometric Auth', 'Notifications', 'Video Playback'] },
+        { id: 's7', title: 'Tools & Platforms', icon: 'wrench', items: ['Git', 'GitHub', 'Android Studio', 'VS Code', 'Google Play Console', 'Apple Developer Console'] }
+      ],
+      projects: [
+        {
+          id: 'oxybott', type: 'mobile', name: 'Oxybott', subtitle: 'Visual Programming, Robotics & Smart Automation',
+          company: 'Oxymora Technology Pvt. Ltd.', role: 'Sole Flutter & Embedded Developer',
+          accent: 'from-sky-500 to-indigo-600', screenTitle: 'Block IDE & Bot Control',
+          screenLines: ['Drag & Drop Blocks', 'C++ / Python Live Gen', 'BLE Car & Home Control'], screenBadge: 'ESP32 • Arduino',
+          summary: 'Independently developed the complete Flutter application for Android and iOS (both platform builds ready; store deployment pending), highlighting hands-on expertise in Flutter, visual programming, embedded systems, firmware development, robotics, and IoT integration.',
+          contributions: [
+            'Developed a drag-and-drop visual block programming editor that allows users to create programs using visual blocks.',
+            'Implemented real-time code generation with C++ and Python output options, displaying generated code alongside the visual workspace.',
+            'Developed functionality to upload and execute user-created programs on connected hardware.',
+            'Worked on C++ firmware development and USB Serial-based firmware flashing.',
+            'Integrated ESP32, ESP32-S3, Arduino Uno, and Arduino Nano hardware platforms.',
+            'Implemented BLE-based smart car control, including movement, speed adjustment, sensor integration, and obstacle detection.',
+            'Developed BLE-based smart home automation features to control lights, fans, switches, and other connected appliances.'
+          ],
+          tags: ['Flutter', 'Dart', 'Riverpod', 'C++', 'Python', 'BLE', 'USB Serial', 'ESP32', 'Arduino']
+        },
+        {
+          id: 'aerobay', type: 'mobile', name: 'Aerobay', subtitle: 'Smart Machine IoT & Telemetry',
+          company: 'Oxymora Technology Pvt. Ltd.', role: 'Flutter / IoT Developer',
+          accent: 'from-emerald-500 to-teal-600', screenTitle: 'Machine & Weather Hub',
+          screenLines: ['Teacher / Student Roles', 'Joystick & Slider Control', 'Live Weather Telemetry'], screenBadge: 'BLE • MQTT',
+          summary: 'IoT application built with Flutter, BLE, and MQTT to control smart machines with Teacher/Student roles, device control via sliders and joysticks, and weather data monitoring.',
+          contributions: [
+            'Implemented role-based workflows supporting separate Teacher and Student experiences.',
+            'Built interactive hardware controls using precision sliders and on-screen joysticks.',
+            'Integrated BLE and MQTT communication channels for reliable device pairing and control.',
+            'Added live weather data monitoring dashboards synced with connected sensors.'
+          ],
+          tags: ['Flutter', 'BLE', 'MQTT']
+        },
+        {
+          id: 'neon-attack', type: 'mobile', name: 'Neon Attack', subtitle: 'Smart Neon Lighting Controller',
+          company: 'Oxymora Technology Pvt. Ltd.', role: 'Flutter / IoT Developer',
+          accent: 'from-fuchsia-500 to-purple-600', screenTitle: 'RGB & Music Sync',
+          screenLines: ['Custom Lighting Modes', 'Audio Music Sync', 'Brightness & Speed'], screenBadge: 'Wi-Fi • BLE • MQTT',
+          summary: 'Remote control app (Flutter, BLE, Wi-Fi, MQTT, Firebase, Provider) for neon lighting systems — custom lighting modes, music sync, and brightness and speed control.',
+          contributions: [
+            'Connected and controlled neon lighting hardware over BLE, Wi-Fi, and MQTT.',
+            'Built custom lighting mode selectors along with real-time brightness and speed sliders.',
+            'Implemented music sync functionality to drive dynamic lighting patterns from audio.',
+            'Structured state with Provider and integrated Firebase for user and device sync.'
+          ],
+          tags: ['Flutter', 'BLE', 'Wi-Fi', 'MQTT', 'Firebase', 'Provider']
+        },
+        {
+          id: 'homeyrobo', type: 'mobile', name: 'HomeyRobo', subtitle: 'Smart Home Device Manager',
+          company: 'Oxymora Technology Pvt. Ltd.', role: 'Flutter / IoT Developer',
+          accent: 'from-cyan-500 to-blue-600', screenTitle: 'Smart Home Rooms',
+          screenLines: ['Quick Device Pairing', 'Neon Lights & Fans', 'One-Tap Toggles'], screenBadge: 'BLE • MQTT',
+          summary: 'Smart home app (Flutter, BLE, MQTT) to add and manage connected devices such as neon lights and fans through a simple, user-friendly interface.',
+          contributions: [
+            'Built streamlined device discovery and pairing flows over Bluetooth Low Energy (BLE).',
+            'Integrated MQTT messaging for responsive remote device state updates.',
+            'Designed an intuitive interface for managing multiple smart home appliances.'
+          ],
+          tags: ['Flutter', 'BLE', 'MQTT']
+        },
+        {
+          id: 'gyro', type: 'mobile', name: 'Gyro', subtitle: 'Medical Equipment CRM',
+          company: 'Oxymora Technology Pvt. Ltd.', role: 'Flutter Developer',
+          accent: 'from-blue-600 to-indigo-700', screenTitle: 'Medical Asset CRM',
+          screenLines: ['Equipment Inventory', 'Installation Tracking', 'Service Task Queues'], screenBadge: 'Enterprise CRM',
+          summary: 'All-in-one CRM for medical organizations to manage equipment inventory, installation, and service tasks across departments.',
+          contributions: [
+            'Built multi-department workflows for tracking medical equipment inventory.',
+            'Implemented installation scheduling and field service task management modules.',
+            'Connected REST APIs for centralized synchronization across hospital and service teams.'
+          ],
+          tags: ['Flutter', 'CRM', 'REST API']
+        },
+        {
+          id: 'oxymora-crm', type: 'mobile', name: 'Oxymora CRM', subtitle: 'Internal Operations & Attendance',
+          company: 'Oxymora Technology Pvt. Ltd.', role: 'Flutter Developer',
+          accent: 'from-amber-500 to-orange-600', screenTitle: 'Team & Geo Attendance',
+          screenLines: ['Geofenced Check-In', 'Projects & Tasks', 'Leave & Salary'], screenBadge: 'Firebase • Geo',
+          summary: 'Internal company management system (Flutter, Firebase) for projects, tasks, leave, and salary, with geofencing-based attendance.',
+          contributions: [
+            'Implemented geofencing-based employee attendance check-in and check-out.',
+            'Built modules for project tracking, daily task management, leave approvals, and salary records.',
+            'Used Firebase services for real-time updates and cloud data synchronization.'
+          ],
+          tags: ['Flutter', 'Firebase', 'Geofencing']
+        },
+        {
+          id: 'oxy-vault', type: 'mobile', name: 'Oxy Vault', subtitle: 'Biometric Private Media Locker',
+          company: 'Oxymora Technology Pvt. Ltd.', role: 'Flutter Developer',
+          accent: 'from-rose-500 to-red-600', screenTitle: 'Biometric Secure Vault',
+          screenLines: ['Fingerprint / Face Lock', 'Photos & Videos Locker', 'Audio & Messages'], screenBadge: 'Biometrics',
+          summary: 'Flutter app to securely hide photos, videos, messages, and audio files behind biometric authentication.',
+          contributions: [
+            'Integrated biometric authentication to protect private vault access.',
+            'Implemented secure media handling for photos, videos, audio, and messages.',
+            'Built smooth in-app media viewing and playback.'
+          ],
+          tags: ['Flutter', 'Biometric Auth', 'Security']
+        },
+        {
+          id: 'iconnect', type: 'mobile', name: 'iConnect', subtitle: 'Event Booking & QR Check-In',
+          company: 'Inventcolabs InfoTech Pvt. Ltd.', role: 'Flutter Developer',
+          accent: 'from-violet-500 to-purple-600', screenTitle: 'Events & QR Passes',
+          screenLines: ['Group & Table Booking', 'In-App Payments', 'QR Scanner Check-In'], screenBadge: 'QR • Payments',
+          summary: 'Event management app for bookings, group and table reservations, and payments, with QR-based check-in via a companion scanner app.',
+          contributions: [
+            'Built booking flows for tickets as well as group and table reservations.',
+            'Integrated payment processing for seamless in-app reservation checkout.',
+            'Implemented QR-code tickets paired with a companion scanner app for venue check-in.'
+          ],
+          tags: ['Flutter', 'QR Scanning', 'Payments']
+        },
+        {
+          id: 'offerselo', type: 'mobile', name: 'OfferSelo', subtitle: 'E-Commerce Shopping App',
+          company: 'Inventcolabs InfoTech Pvt. Ltd.', role: 'Flutter Developer',
+          accent: 'from-orange-500 to-amber-600', screenTitle: 'Store & Checkout',
+          screenLines: ['Product Catalog', 'Cart Management', 'Razorpay Checkout'], screenBadge: 'Razorpay',
+          summary: 'E-commerce app (Flutter, Razorpay) with product catalog, cart, and end-to-end order and payment flow.',
+          contributions: [
+            'Built responsive product catalog browsing, search, and cart state management.',
+            'Integrated Razorpay payment gateway for secure end-to-end order checkout.',
+            'Connected REST APIs for inventory, pricing, and order updates.'
+          ],
+          tags: ['Flutter', 'Razorpay', 'E-Commerce']
+        },
+        {
+          id: 'taxi-driver', type: 'mobile', name: 'Taxi Driver', subtitle: '24x7 Live Ride Tracking',
+          company: 'Inventcolabs InfoTech Pvt. Ltd.', role: 'Flutter Developer',
+          accent: 'from-yellow-500 to-amber-600', screenTitle: 'Live Driver Map',
+          screenLines: ['24x7 Ride Dispatch', 'Google Maps Routing', 'Real-Time GPS Sync'], screenBadge: 'Google Maps',
+          summary: '24x7 taxi booking app (Flutter, Google Maps) with real-time driver location tracking.',
+          contributions: [
+            'Integrated Google Maps for route visualization and pickup/drop-off selection.',
+            'Implemented real-time driver location tracking for active rides.',
+            'Built responsive ride status updates for 24x7 booking operations.'
+          ],
+          tags: ['Flutter', 'Google Maps', 'Real-Time']
+        },
+        {
+          id: 'portfolio-web', type: 'web', name: 'Developer Portfolio & CMS', subtitle: 'Responsive Personal Website',
+          company: 'Personal / GitHub Pages', role: 'Frontend & UI Developer',
+          accent: 'from-sky-500 to-blue-700', screenTitle: 'abhaypratap30.github.io', urlLabel: 'abhaypratap30.github.io',
+          summary: 'Zero-cost, dynamic portfolio web application with built-in Admin CMS, dark/light themes, animated transitions, and interactive mobile/web previews.',
+          contributions: [
+            'Designed responsive mobile, tablet, and desktop layouts using Tailwind CSS.',
+            'Built animated page transitions, scroll reveals, and a live Admin CMS with JSON backup.',
+            'Configured for zero-cost static deployment on GitHub Pages.'
+          ],
+          tags: ['HTML5', 'Tailwind CSS', 'JavaScript', 'GitHub Pages']
+        },
+        {
+          id: 'store-release-web', type: 'web', name: 'App Store & Play Console Pipeline', subtitle: 'Web Portals & Deployment Workflows',
+          company: 'Oxymora Technology Pvt. Ltd.', role: 'Software Team Lead',
+          accent: 'from-emerald-500 to-cyan-600', screenTitle: 'Play Console & App Store Connect', urlLabel: 'Play Console & App Store Connect',
+          summary: 'End-to-end management of store listings, policy compliance, build signing, and production rollouts for 4 Android and 4 iOS applications.',
+          contributions: [
+            'Managed store listing metadata, screenshots, privacy declarations, and review resubmissions.',
+            'Maintained 5 production applications across OS-version updates and store policy changes.',
+            'Coordinated release builds and QA sign-offs across a 6-developer Flutter team.'
+          ],
+          tags: ['Google Play Console', 'Apple Developer Console', 'CI/CD', 'Release Management']
+        }
+      ]
+    };
+
+    let siteData = loadSiteData();
+    let currentFilter = 'all';
+    let isAdminUnlocked = false;
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function loadSiteData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return cloneDefault();
+    }
+
+    function saveSiteData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+      } catch (e) {}
+    }
+
+    function getInitials(name) {
+      return (name || 'AP').split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+    }
+
+    function renderAll() {
+      renderProfile();
+      renderFields();
+      renderSummaryStats();
+      renderExperience();
+      renderSkills();
+      renderProjectsShowcase(currentFilter);
+            if (window.lucide) lucide.createIcons();
+    }
+
+    function renderProfile() {
+      const p = siteData.profile;
+      document.getElementById('nav-initials').textContent = getInitials(p.name);
+      document.getElementById('nav-brand-name').textContent = p.name.split(' ').slice(0, 2).join(' ');
+      document.getElementById('hero-location').textContent = p.location;
+      document.getElementById('hero-name').textContent = p.name;
+      document.getElementById('hero-tagline').textContent = p.tagline;
+      document.getElementById('hero-summary').textContent = p.summary;
+      document.getElementById('hero-phone').textContent = p.phone;
+      document.getElementById('hero-email').textContent = p.email;
+      document.getElementById('hero-github-link').href = p.github;
+      document.getElementById('hero-linkedin-link').href = p.linkedin;
+      document.getElementById('placeholder-initials').textContent = getInitials(p.name);
+      document.getElementById('placeholder-name').textContent = p.name;
+      document.getElementById('footer-name').textContent = p.name;
+
+      const emailLink = document.getElementById('contact-email-link');
+      emailLink.textContent = p.email;
+      emailLink.href = 'mailto:' + p.email;
+      const phoneLink = document.getElementById('contact-phone-link');
+      phoneLink.textContent = p.phone;
+      phoneLink.href = 'tel:' + p.phone.replace(/\s+/g, '');
+      document.getElementById('contact-location-label').textContent = p.location;
+
+      const img = document.getElementById('profile-photo-img');
+      const placeholder = document.getElementById('profile-placeholder');
+      if (p.photoDataUrl) {
+        img.src = p.photoDataUrl;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        document.getElementById('photo-btn-label').textContent = 'Change Photo';
+      } else {
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        document.getElementById('photo-btn-label').textContent = 'Upload Photo';
+      }
+      document.getElementById('nav-project-count').textContent = siteData.projects.length;
+    }
+
+    function renderFields() {
+      const colorMap = {
+        sky: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
+        emerald: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+        indigo: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
+        amber: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+        rose: 'bg-rose-500/10 text-rose-600 dark:text-rose-400',
+        purple: 'bg-purple-500/10 text-purple-600 dark:text-purple-400'
+      };
+      document.getElementById('fields-grid').innerHTML = siteData.fields.map(f => `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 hover:border-sky-500/50 transition-all hover:-translate-y-1">
+          <div class="w-10 h-10 rounded-xl ${colorMap[f.color] || colorMap.sky} flex items-center justify-center mb-4">
+            <i data-lucide="${f.icon || 'layers'}" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white">${f.title}</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">${f.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderSummaryStats() {
+      const mobileCount = siteData.projects.filter(p => p.type === 'mobile').length;
+      const webCount = siteData.projects.filter(p => p.type === 'web').length;
+      const stats = [
+        { val: `${siteData.projects.length}`, lbl: 'Total Portfolio Projects', cls: 'text-sky-600 dark:text-sky-400' },
+        { val: `${mobileCount} Apps`, lbl: 'Android & iOS Applications', cls: 'text-emerald-600 dark:text-emerald-400' },
+        { val: `${webCount} Web`, lbl: 'Websites & Release Portals', cls: 'text-slate-900 dark:text-white' },
+        { val: '100+', lbl: 'REST APIs & Real-Time Sockets', cls: 'text-slate-900 dark:text-white' }
+      ];
+      document.getElementById('summary-stats-grid').innerHTML = stats.map(s => `
+        <div class="rounded-2xl bg-white/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
+          <div class="text-2xl sm:text-3xl font-extrabold ${s.cls}">${s.val}</div>
+          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">${s.lbl}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderExperience() {
+      document.getElementById('experience-list').innerHTML = siteData.experience.map(exp => `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-6 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <h3 class="text-lg sm:text-xl font-bold text-sky-600 dark:text-sky-400">${exp.company}</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400">${exp.badge || ''}</span>
+          </div>
+          <div class="mt-5 space-y-6">
+            ${exp.roles.map((r, i) => `
+              <div class="${i > 0 ? 'pt-5 border-t border-slate-100 dark:border-slate-800/80' : ''}">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="text-base font-bold text-slate-900 dark:text-white">${r.title}</h4>
+                  <span class="text-xs sm:text-sm italic text-slate-500 dark:text-slate-400">${r.dates}</span>
+                </div>
+                <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+                  ${r.bullets.map(b => `<li>${b}</li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSkills() {
+      document.getElementById('skills-grid').innerHTML = siteData.skills.map(s => `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+              <i data-lucide="${s.icon || 'code-2'}" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">${s.title}</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${s.items.map(item => `<span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${item}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function buildPhoneMockup(p) {
+      const lines = (p.screenLines && p.screenLines.length) ? p.screenLines : p.tags.slice(0, 3);
+      return `
+        <div class="mx-auto w-48 rounded-[26px] border-[4px] border-slate-800 dark:border-slate-700 bg-slate-900 p-2 shadow-2xl">
+          <div class="mx-auto w-14 h-1.5 rounded-full bg-slate-700 mb-2"></div>
+          <div class="rounded-2xl bg-gradient-to-br ${p.accent || 'from-sky-500 to-indigo-600'} p-3.5 text-white min-h-[160px] flex flex-col justify-between text-left">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider opacity-85">${p.screenBadge || p.tags[0] || 'Flutter'}</div>
+              <div class="text-xs font-extrabold mt-1 leading-snug">${p.screenTitle || p.name}</div>
+            </div>
+            <div class="space-y-1.5 my-2">
+              ${lines.map(line => `<div class="px-2 py-1 rounded-md bg-white/15 text-[10px] font-medium backdrop-blur-sm truncate">• ${line}</div>`).join('')}
+            </div>
+            <div class="flex items-center justify-between text-[9px] opacity-85 pt-1 border-t border-white/20">
+              <span>${p.name}</span>
+              <span>iOS / Android</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildBrowserMockup(p) {
+      return `
+        <div class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-900 shadow-2xl text-left">
+          <div class="flex items-center gap-1.5 px-3 py-2 bg-slate-800 border-b border-slate-700">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="ml-2 px-2.5 py-0.5 rounded bg-slate-950 text-[10px] text-slate-300 truncate flex-1">${p.urlLabel || p.screenTitle || 'web-preview.app'}</span>
+          </div>
+          <div class="p-5 bg-gradient-to-br ${p.accent || 'from-sky-500 to-blue-700'} text-white min-h-[140px] flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider opacity-80">${p.company}</div>
+              <div class="text-lg font-extrabold mt-0.5">${p.name}</div>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              ${p.tags.slice(0, 4).map(t => `<span class="px-2.5 py-0.5 rounded bg-white/20 text-[10px] font-semibold">${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const bandThemes = [
+      { bg: 'bg-[#4E4C92]', text: 'text-white', sub: 'text-indigo-100', btn: 'border-white/70 text-white hover:bg-white hover:text-[#4E4C92]' },
+      { bg: 'bg-[#F47C20]', text: 'text-white', sub: 'text-orange-50', btn: 'border-white/75 text-white hover:bg-white hover:text-[#F47C20]' },
+      { bg: 'bg-[#8E05E5]', text: 'text-white', sub: 'text-purple-100', btn: 'border-white/70 text-white hover:bg-white hover:text-[#8E05E5]' },
+      { bg: 'bg-[#E6F4FA]', text: 'text-slate-900', sub: 'text-slate-700', btn: 'border-slate-800 text-slate-900 hover:bg-slate-900 hover:text-white' },
+      { bg: 'bg-[#0F4C81]', text: 'text-white', sub: 'text-sky-100', btn: 'border-white/70 text-white hover:bg-white hover:text-[#0F4C81]' },
+      { bg: 'bg-[#117864]', text: 'text-white', sub: 'text-emerald-50', btn: 'border-white/70 text-white hover:bg-white hover:text-[#117864]' }
+    ];
+
+    function renderProjectsShowcase(filter = 'all') {
+      currentFilter = filter;
+      const container = document.getElementById('showcase-bands-container');
+      const filtered = filter === 'all' ? siteData.projects : siteData.projects.filter(p => p.type === filter);
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="py-16 text-center text-sm text-slate-500">No projects in this category yet. Add one from the Admin Panel!</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((p, idx) => {
+        const theme = bandThemes[idx % bandThemes.length];
+        const stats = [
+          { val: p.type === 'mobile' ? 'Android & iOS' : 'Web Platform', lbl: 'Platforms' },
+          { val: p.tags[0] || 'Flutter', lbl: 'Core Stack' },
+          { val: `${(p.contributions || []).length} Features`, lbl: 'Key Highlights' }
+        ];
+        return `
+          <section class="showcase-band ${theme.bg} ${theme.text} py-14 sm:py-20 px-4 sm:px-6 overflow-hidden">
+            <div class="max-w-3xl mx-auto text-center">
+              <div class="band-content">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/15 text-xs font-bold tracking-wide uppercase mb-3">
+                  <span>${p.company}</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">"${p.name}"</h2>
+                <p class="mt-3 text-sm sm:text-base ${theme.sub} leading-relaxed max-w-2xl mx-auto">${p.summary}</p>
+                <div class="mt-4 flex items-center justify-center gap-2 text-xs font-semibold opacity-90">
+                  <span>Available on:</span>
+                  ${p.type === 'mobile'
+                    ? '<i data-lucide="smartphone" class="w-4 h-4"></i><span>Android &amp; iOS</span>'
+                    : '<i data-lucide="globe" class="w-4 h-4"></i><span>Web Browser</span>'}
+                </div>
+                <div class="mt-6 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg mx-auto">
+                  ${stats.map(st => `<div><div class="text-base sm:text-xl font-extrabold">${st.val}</div><div class="text-[11px] sm:text-xs opacity-80">${st.lbl}</div></div>`).join('')}
+                </div>
+                <div class="mt-7 flex items-center justify-center gap-5">
+                  <button type="button" data-project-id="${p.id}" class="open-details-btn px-5 py-2.5 rounded-md border ${theme.btn} text-xs sm:text-sm font-semibold transition-colors">View Full Details</button>
+                  <button type="button" class="band-contact-btn text-xs sm:text-sm font-semibold underline underline-offset-4 hover:opacity-80">Get In Touch</button>
+                </div>
+              </div>
+              <div class="band-device mt-10 flex justify-center">
+                <div data-project-id="${p.id}" class="open-details-btn cursor-pointer hover:scale-[1.02] transition-transform ${p.type === 'web' ? 'w-full max-w-md' : ''}">
+                  ${p.type === 'mobile' ? buildPhoneMockup(p) : buildBrowserMockup(p)}
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+
+      const bandObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('band-visible');
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.showcase-band').forEach((band, i) => {
+        if (i === 0) band.classList.add('band-visible');
+        bandObserver.observe(band);
+      });
+    }
+
+    function switchView(viewName) {
+      const views = {
+        home: document.getElementById('home-view'),
+        projects: document.getElementById('projects-view')
+      };
+      Object.entries(views).forEach(([k, el]) => {
+        if (k === viewName) {
+          el.classList.remove('hidden', 'page-enter');
+          void el.offsetWidth;
+          el.classList.add('page-enter');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.nav-view-btn').forEach(btn => {
+        const active = btn.dataset.view === viewName;
+        btn.className = active
+          ? 'nav-view-btn px-3.5 py-1.5 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 font-semibold transition-colors flex items-center gap-1.5'
+          : 'nav-view-btn px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 font-semibold transition-colors flex items-center gap-1.5';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openProjectModal(projectId) {
+      const p = siteData.projects.find(x => x.id === projectId);
+      if (!p) return;
+      document.getElementById('modal-company').textContent = p.company;
+      document.getElementById('modal-role').textContent = p.role || 'Flutter Developer';
+      document.getElementById('modal-title').textContent = p.name;
+      document.getElementById('modal-desc').textContent = p.summary;
+      document.getElementById('modal-preview-wrap').innerHTML = p.type === 'mobile' ? buildPhoneMockup(p) : buildBrowserMockup(p);
+      document.getElementById('modal-bullets').innerHTML = (p.contributions || []).map(c => `<li>${c}</li>`).join('');
+      document.getElementById('modal-tags').innerHTML = p.tags.map(t => `<span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`).join('');
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function copyEmail() {
+      const email = siteData.profile.email;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => showToast('Email copied: ' + email)).catch(() => fallbackCopy(email));
+      } else {
+        fallbackCopy(email);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast('Email copied: ' + text);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      renderAll();
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Profile Photo Upload
+      document.getElementById('photo-upload-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          siteData.profile.photoDataUrl = ev.target.result;
+          saveSiteData();
+          renderProfile();
+          showToast('Profile photo saved!');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Navigation
+      document.querySelectorAll('.nav-view-btn, .mobile-view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchView(btn.dataset.view);
+          document.getElementById('mobile-menu').classList.add('hidden');
+        });
+      });
+      document.getElementById('logo-home-btn').addEventListener('click', () => switchView('home'));
+      document.getElementById('hero-projects-btn').addEventListener('click', () => switchView('projects'));
+      document.getElementById('summary-projects-btn').addEventListener('click', () => switchView('projects'));
+      document.getElementById('back-to-home-btn').addEventListener('click', () => switchView('home'));
+
+      const jumpContact = () => {
+        switchView('home');
+        setTimeout(() => {
+          const el = document.getElementById('contact');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      };
+      document.getElementById('header-hire-btn').addEventListener('click', jumpContact);
+      document.getElementById('portfolio-get-started-btn').addEventListener('click', jumpContact);
+
+      document.querySelectorAll('.home-anchor, .mobile-anchor').forEach(link => {
+        link.addEventListener('click', () => {
+          switchView('home');
+          document.getElementById('mobile-menu').classList.add('hidden');
+        });
+      });
+
+      document.getElementById('theme-toggle').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+
+      // Project Filters
+      document.getElementById('project-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn flex flex-col items-center justify-center gap-2 p-4 sm:p-5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-sky-500 transition-all';
+        });
+        btn.className = 'filter-btn flex flex-col items-center justify-center gap-2 p-4 sm:p-5 rounded-xl bg-sky-600 text-white shadow-md transition-all';
+        renderProjectsShowcase(btn.dataset.filter);
+      });
+
+      // Showcase click delegation
+      document.getElementById('projects-view').addEventListener('click', (e) => {
+        const detailBtn = e.target.closest('.open-details-btn');
+        if (detailBtn) { openProjectModal(detailBtn.dataset.projectId); return; }
+        if (e.target.closest('.band-contact-btn')) jumpContact();
+      });
+
+      document.getElementById('close-modal').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal').addEventListener('click', (e) => { if (e.target.id === 'project-modal') closeProjectModal(); });
+
+      // Copy & Contact form
+      document.getElementById('copy-email-hero').addEventListener('click', copyEmail);
+      document.getElementById('copy-email-contact').addEventListener('click', copyEmail);
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('sender-name').value.trim();
+        const subject = document.getElementById('sender-subject').value.trim();
+        const msg = document.getElementById('sender-msg').value.trim();
+        const body = `Hi ${siteData.profile.name.split(' ')[0]},\n\n${msg}\n\nBest regards,\n${name}`;
+        window.location.href = `mailto:${siteData.profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showToast('Opening your email client...');
+      });
+    });
+  </script>
+</body>
+</html>
