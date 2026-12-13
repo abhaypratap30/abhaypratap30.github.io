@@ -1,0 +1,533 @@
+{
+  "profile": {
+    "name": "Abhay Pratap Singh",
+    "tagline": "Flutter Developer  \u2022  Software Team Lead  \u2022  IoT Mobile Application Developer",
+    "location": "Jaipur, Rajasthan (Open to Relocate)",
+    "phone": "+91 9057266406",
+    "email": "work.abhaypratap@gmail.com",
+    "github": "https://github.com/abhaypratap30",
+    "linkedin": "https://linkedin.com/in/abhay-pratap-singh-887736275",
+    "summary": "Flutter Developer with 3 years of experience designing and shipping production Android and iOS applications, including hardware-connected apps over BLE, MQTT, Wi-Fi and GSM. Currently leading a team of 6 Flutter developers as Software Team Lead at Oxymora Technology \u2014 owning sprint planning, code reviews, client communication and hiring \u2014 while remaining hands-on across the full app lifecycle from build through Play Store and App Store release.",
+    "photoUrl": "profile.jpg",
+    "photoDataUrl": ""
+  },
+  "fields": [
+    {
+      "id": "f1",
+      "title": "Flutter, Android & iOS Apps",
+      "desc": "Production cross-platform mobile apps using Dart, Provider, Riverpod, GetX & BLoC \u2014 from UI to store release.",
+      "icon": "smartphone",
+      "color": "sky"
+    },
+    {
+      "id": "f2",
+      "title": "IoT, Robotics & Hardware",
+      "desc": "Hardware-linked apps over BLE, MQTT, Wi-Fi, GSM & USB Serial for ESP32, Arduino, sensors & cameras.",
+      "icon": "cpu",
+      "color": "emerald"
+    },
+    {
+      "id": "f3",
+      "title": "Websites & Web Consoles",
+      "desc": "Responsive web apps, portfolio sites, and companion web workspaces with clean modern UI/UX.",
+      "icon": "layout",
+      "color": "indigo"
+    },
+    {
+      "id": "f4",
+      "title": "Server, APIs & Deployment",
+      "desc": "100+ REST APIs, Sockets/WebSockets, Firebase suite, plus Google Play & Apple App Store deployments.",
+      "icon": "cloud",
+      "color": "amber"
+    },
+    {
+      "id": "f5",
+      "title": "Payments, Maps & Security",
+      "desc": "Razorpay & PhonePe gateways, Google Maps live tracking, QR scanning, deep linking & biometric auth.",
+      "icon": "credit-card",
+      "color": "rose"
+    },
+    {
+      "id": "f6",
+      "title": "Team Leadership & Hiring",
+      "desc": "Leading 6 Flutter developers, sprint planning, PR code reviews, client calls & 25+ technical interviews.",
+      "icon": "users",
+      "color": "purple"
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp1",
+      "company": "OXYMORA TECHNOLOGY PVT. LTD.",
+      "badge": "Current \u2022 Oct 2024 \u2013 Present",
+      "roles": [
+        {
+          "title": "Software Team Lead / Flutter Developer",
+          "dates": "September 2025 \u2013 Present",
+          "bullets": [
+            "Leading a team of 6 Flutter developers \u2014 assigning tasks, reviewing pull requests, and tracking sprint progress.",
+            "Run sprint planning and client calls, and mentor junior developers on code structure and Flutter best practices.",
+            "Interviewed 25+ candidates for Flutter developer roles as part of team hiring.",
+            "Maintain 5 applications in production, covering bug fixes, OS-version updates, and store policy changes.",
+            "Took 4 Android and 4 iOS apps through release, including store listing setup and review resubmissions on Google Play and the App Store."
+          ]
+        },
+        {
+          "title": "Flutter Developer",
+          "dates": "October 2024 \u2013 August 2025",
+          "bullets": [
+            "Built IoT-connected features using BLE, MQTT, Wi-Fi, and GSM modules, along with camera and sensor integration for hardware-linked apps.",
+            "Integrated 100+ REST APIs across projects, along with Socket and WebSocket connections for real-time data.",
+            "Set up Firebase Authentication, Cloud Firestore, Realtime Database, and Cloud Messaging for login, data sync, and push notifications.",
+            "Added Razorpay and PhonePe payment gateways, Google Maps, QR scanning, and biometric login depending on project requirements.",
+            "Implemented deep linking, background services, local notifications, in-app updates, file upload, and video playback."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exp2",
+      "company": "INVENTCOLABS INFOTECH PVT. LTD.",
+      "badge": "Previous \u2022 Dec 2023 \u2013 Sep 2024",
+      "roles": [
+        {
+          "title": "Flutter Developer",
+          "dates": "March 2024 \u2013 September 2024",
+          "bullets": [
+            "Built and maintained Flutter applications for Android and iOS, from UI screens through to release builds.",
+            "Integrated Firebase Authentication and Cloud Firestore, along with REST APIs, for app data and user accounts.",
+            "Fixed reported bugs and worked on performance issues such as slow list rendering and high memory usage.",
+            "Worked in two-week sprints, taking part in daily stand-ups and sprint reviews with the team."
+          ]
+        },
+        {
+          "title": "Flutter Developer Intern",
+          "dates": "December 2023 \u2013 March 2024",
+          "bullets": [
+            "Assisted in building and testing Flutter UI screens for Android and iOS applications.",
+            "Supported release builds and store submission preparation for both Android and iOS.",
+            "Took part in daily stand-ups and code reviews as part of the development team."
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "s1",
+      "title": "Mobile Development",
+      "icon": "smartphone",
+      "items": [
+        "Flutter",
+        "Dart",
+        "Java"
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "State Management",
+      "icon": "git-branch",
+      "items": [
+        "Provider",
+        "Riverpod",
+        "GetX",
+        "BLoC"
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Firebase",
+      "icon": "flame",
+      "items": [
+        "Authentication",
+        "Cloud Firestore",
+        "Realtime Database",
+        "Cloud Messaging (FCM)"
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Networking & Real-Time",
+      "icon": "globe",
+      "items": [
+        "REST API",
+        "Socket",
+        "WebSocket"
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "IoT & Connectivity",
+      "icon": "cpu",
+      "items": [
+        "BLE",
+        "MQTT",
+        "Wi-Fi",
+        "GSM",
+        "Camera Integration",
+        "Sensor Integration"
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "App Features",
+      "icon": "sparkles",
+      "items": [
+        "Google Maps",
+        "Razorpay",
+        "PhonePe",
+        "Deep Linking",
+        "QR Scanning",
+        "Biometric Auth",
+        "Notifications",
+        "Video Playback"
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "Tools & Platforms",
+      "icon": "wrench",
+      "items": [
+        "Git",
+        "GitHub",
+        "Android Studio",
+        "VS Code",
+        "Google Play Console",
+        "Apple Developer Console"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "oxybott",
+      "type": "mobile",
+      "name": "Oxybott",
+      "subtitle": "Visual Programming, Robotics & Smart Automation",
+      "company": "Oxymora Technology Pvt. Ltd.",
+      "role": "Sole Flutter & Embedded Developer",
+      "accent": "from-sky-500 to-indigo-600",
+      "screenTitle": "Block IDE & Bot Control",
+      "screenLines": [
+        "Drag & Drop Blocks",
+        "C++ / Python Live Gen",
+        "BLE Car & Home Control"
+      ],
+      "screenBadge": "ESP32 \u2022 Arduino",
+      "summary": "Independently developed the complete Flutter application for Android and iOS (both platform builds ready; store deployment pending), highlighting hands-on expertise in Flutter, visual programming, embedded systems, firmware development, robotics, and IoT integration.",
+      "contributions": [
+        "Developed a drag-and-drop visual block programming editor that allows users to create programs using visual blocks.",
+        "Implemented real-time code generation with C++ and Python output options, displaying generated code alongside the visual workspace.",
+        "Developed functionality to upload and execute user-created programs on connected hardware.",
+        "Worked on C++ firmware development and USB Serial-based firmware flashing.",
+        "Integrated ESP32, ESP32-S3, Arduino Uno, and Arduino Nano hardware platforms.",
+        "Implemented BLE-based smart car control, including movement, speed adjustment, sensor integration, and obstacle detection.",
+        "Developed BLE-based smart home automation features to control lights, fans, switches, and other connected appliances."
+      ],
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Riverpod",
+        "C++",
+        "Python",
+        "BLE",
+        "USB Serial",
+        "ESP32",
+        "Arduino"
+      ]
+    },
+    {
+      "id": "aerobay",
+      "type": "mobile",
+      "name": "Aerobay",
+      "subtitle": "Smart Machine IoT & Telemetry",
+      "company": "Oxymora Technology Pvt. Ltd.",
+      "role": "Flutter / IoT Developer",
+      "accent": "from-emerald-500 to-teal-600",
+      "screenTitle": "Machine & Weather Hub",
+      "screenLines": [
+        "Teacher / Student Roles",
+        "Joystick & Slider Control",
+        "Live Weather Telemetry"
+      ],
+      "screenBadge": "BLE \u2022 MQTT",
+      "summary": "IoT application built with Flutter, BLE, and MQTT to control smart machines with Teacher/Student roles, device control via sliders and joysticks, and weather data monitoring.",
+      "contributions": [
+        "Implemented role-based workflows supporting separate Teacher and Student experiences.",
+        "Built interactive hardware controls using precision sliders and on-screen joysticks.",
+        "Integrated BLE and MQTT communication channels for reliable device pairing and control.",
+        "Added live weather data monitoring dashboards synced with connected sensors."
+      ],
+      "tags": [
+        "Flutter",
+        "BLE",
+        "MQTT"
+      ]
+    },
+    {
+      "id": "neon-attack",
+      "type": "mobile",
+      "name": "Neon Attack",
+      "subtitle": "Smart Neon Lighting Controller",
+      "company": "Oxymora Technology Pvt. Ltd.",
+      "role": "Flutter / IoT Developer",
+      "accent": "from-fuchsia-500 to-purple-600",
+      "screenTitle": "RGB & Music Sync",
+      "screenLines": [
+        "Custom Lighting Modes",
+        "Audio Music Sync",
+        "Brightness & Speed"
+      ],
+      "screenBadge": "Wi-Fi \u2022 BLE \u2022 MQTT",
+      "summary": "Remote control app (Flutter, BLE, Wi-Fi, MQTT, Firebase, Provider) for neon lighting systems \u2014 custom lighting modes, music sync, and brightness and speed control.",
+      "contributions": [
+        "Connected and controlled neon lighting hardware over BLE, Wi-Fi, and MQTT.",
+        "Built custom lighting mode selectors along with real-time brightness and speed sliders.",
+        "Implemented music sync functionality to drive dynamic lighting patterns from audio.",
+        "Structured state with Provider and integrated Firebase for user and device sync."
+      ],
+      "tags": [
+        "Flutter",
+        "BLE",
+        "Wi-Fi",
+        "MQTT",
+        "Firebase",
+        "Provider"
+      ]
+    },
+    {
+      "id": "homeyrobo",
+      "type": "mobile",
+      "name": "HomeyRobo",
+      "subtitle": "Smart Home Device Manager",
+      "company": "Oxymora Technology Pvt. Ltd.",
+      "role": "Flutter / IoT Developer",
+      "accent": "from-cyan-500 to-blue-600",
+      "screenTitle": "Smart Home Rooms",
+      "screenLines": [
+        "Quick Device Pairing",
+        "Neon Lights & Fans",
+        "One-Tap Toggles"
+      ],
+      "screenBadge": "BLE \u2022 MQTT",
+      "summary": "Smart home app (Flutter, BLE, MQTT) to add and manage connected devices such as neon lights and fans through a simple, user-friendly interface.",
+      "contributions": [
+        "Built streamlined device discovery and pairing flows over Bluetooth Low Energy (BLE).",
+        "Integrated MQTT messaging for responsive remote device state updates.",
+        "Designed an intuitive interface for managing multiple smart home appliances."
+      ],
+      "tags": [
+        "Flutter",
+        "BLE",
+        "MQTT"
+      ]
+    },
+    {
+      "id": "gyro",
+      "type": "mobile",
+      "name": "Gyro",
+      "subtitle": "Medical Equipment CRM",
+      "company": "Oxymora Technology Pvt. Ltd.",
+      "role": "Flutter Developer",
+      "accent": "from-blue-600 to-indigo-700",
+      "screenTitle": "Medical Asset CRM",
+      "screenLines": [
+        "Equipment Inventory",
+        "Installation Tracking",
+        "Service Task Queues"
+      ],
+      "screenBadge": "Enterprise CRM",
+      "summary": "All-in-one CRM for medical organizations to manage equipment inventory, installation, and service tasks across departments.",
+      "contributions": [
+        "Built multi-department workflows for tracking medical equipment inventory.",
+        "Implemented installation scheduling and field service task management modules.",
+        "Connected REST APIs for centralized synchronization across hospital and service teams."
+      ],
+      "tags": [
+        "Flutter",
+        "CRM",
+        "REST API"
+      ]
+    },
+    {
+      "id": "oxymora-crm",
+      "type": "mobile",
+      "name": "Oxymora CRM",
+      "subtitle": "Internal Operations & Attendance",
+      "company": "Oxymora Technology Pvt. Ltd.",
+      "role": "Flutter Developer",
+      "accent": "from-amber-500 to-orange-600",
+      "screenTitle": "Team & Geo Attendance",
+      "screenLines": [
+        "Geofenced Check-In",
+        "Projects & Tasks",
+        "Leave & Salary"
+      ],
+      "screenBadge": "Firebase \u2022 Geo",
+      "summary": "Internal company management system (Flutter, Firebase) for projects, tasks, leave, and salary, with geofencing-based attendance.",
+      "contributions": [
+        "Implemented geofencing-based employee attendance check-in and check-out.",
+        "Built modules for project tracking, daily task management, leave approvals, and salary records.",
+        "Used Firebase services for real-time updates and cloud data synchronization."
+      ],
+      "tags": [
+        "Flutter",
+        "Firebase",
+        "Geofencing"
+      ]
+    },
+    {
+      "id": "oxy-vault",
+      "type": "mobile",
+      "name": "Oxy Vault",
+      "subtitle": "Biometric Private Media Locker",
+      "company": "Oxymora Technology Pvt. Ltd.",
+      "role": "Flutter Developer",
+      "accent": "from-rose-500 to-red-600",
+      "screenTitle": "Biometric Secure Vault",
+      "screenLines": [
+        "Fingerprint / Face Lock",
+        "Photos & Videos Locker",
+        "Audio & Messages"
+      ],
+      "screenBadge": "Biometrics",
+      "summary": "Flutter app to securely hide photos, videos, messages, and audio files behind biometric authentication.",
+      "contributions": [
+        "Integrated biometric authentication to protect private vault access.",
+        "Implemented secure media handling for photos, videos, audio, and messages.",
+        "Built smooth in-app media viewing and playback."
+      ],
+      "tags": [
+        "Flutter",
+        "Biometric Auth",
+        "Security"
+      ]
+    },
+    {
+      "id": "iconnect",
+      "type": "mobile",
+      "name": "iConnect",
+      "subtitle": "Event Booking & QR Check-In",
+      "company": "Inventcolabs InfoTech Pvt. Ltd.",
+      "role": "Flutter Developer",
+      "accent": "from-violet-500 to-purple-600",
+      "screenTitle": "Events & QR Passes",
+      "screenLines": [
+        "Group & Table Booking",
+        "In-App Payments",
+        "QR Scanner Check-In"
+      ],
+      "screenBadge": "QR \u2022 Payments",
+      "summary": "Event management app for bookings, group and table reservations, and payments, with QR-based check-in via a companion scanner app.",
+      "contributions": [
+        "Built booking flows for tickets as well as group and table reservations.",
+        "Integrated payment processing for seamless in-app reservation checkout.",
+        "Implemented QR-code tickets paired with a companion scanner app for venue check-in."
+      ],
+      "tags": [
+        "Flutter",
+        "QR Scanning",
+        "Payments"
+      ]
+    },
+    {
+      "id": "offerselo",
+      "type": "mobile",
+      "name": "OfferSelo",
+      "subtitle": "E-Commerce Shopping App",
+      "company": "Inventcolabs InfoTech Pvt. Ltd.",
+      "role": "Flutter Developer",
+      "accent": "from-orange-500 to-amber-600",
+      "screenTitle": "Store & Checkout",
+      "screenLines": [
+        "Product Catalog",
+        "Cart Management",
+        "Razorpay Checkout"
+      ],
+      "screenBadge": "Razorpay",
+      "summary": "E-commerce app (Flutter, Razorpay) with product catalog, cart, and end-to-end order and payment flow.",
+      "contributions": [
+        "Built responsive product catalog browsing, search, and cart state management.",
+        "Integrated Razorpay payment gateway for secure end-to-end order checkout.",
+        "Connected REST APIs for inventory, pricing, and order updates."
+      ],
+      "tags": [
+        "Flutter",
+        "Razorpay",
+        "E-Commerce"
+      ]
+    },
+    {
+      "id": "taxi-driver",
+      "type": "mobile",
+      "name": "Taxi Driver",
+      "subtitle": "24x7 Live Ride Tracking",
+      "company": "Inventcolabs InfoTech Pvt. Ltd.",
+      "role": "Flutter Developer",
+      "accent": "from-yellow-500 to-amber-600",
+      "screenTitle": "Live Driver Map",
+      "screenLines": [
+        "24x7 Ride Dispatch",
+        "Google Maps Routing",
+        "Real-Time GPS Sync"
+      ],
+      "screenBadge": "Google Maps",
+      "summary": "24x7 taxi booking app (Flutter, Google Maps) with real-time driver location tracking.",
+      "contributions": [
+        "Integrated Google Maps for route visualization and pickup/drop-off selection.",
+        "Implemented real-time driver location tracking for active rides.",
+        "Built responsive ride status updates for 24x7 booking operations."
+      ],
+      "tags": [
+        "Flutter",
+        "Google Maps",
+        "Real-Time"
+      ]
+    },
+    {
+      "id": "portfolio-web",
+      "type": "web",
+      "name": "Developer Portfolio & CMS",
+      "subtitle": "Responsive Personal Website",
+      "company": "Personal / GitHub Pages",
+      "role": "Frontend & UI Developer",
+      "accent": "from-sky-500 to-blue-700",
+      "screenTitle": "abhaypratap30.github.io",
+      "urlLabel": "abhaypratap30.github.io",
+      "summary": "Zero-cost, dynamic portfolio web application with built-in Admin CMS, dark/light themes, animated transitions, and interactive mobile/web previews.",
+      "contributions": [
+        "Designed responsive mobile, tablet, and desktop layouts using Tailwind CSS.",
+        "Built animated page transitions, scroll reveals, and a live Admin CMS with JSON backup.",
+        "Configured for zero-cost static deployment on GitHub Pages."
+      ],
+      "tags": [
+        "HTML5",
+        "Tailwind CSS",
+        "JavaScript",
+        "GitHub Pages"
+      ]
+    },
+    {
+      "id": "store-release-web",
+      "type": "web",
+      "name": "App Store & Play Console Pipeline",
+      "subtitle": "Web Portals & Deployment Workflows",
+      "company": "Oxymora Technology Pvt. Ltd.",
+      "role": "Software Team Lead",
+      "accent": "from-emerald-500 to-cyan-600",
+      "screenTitle": "Play Console & App Store Connect",
+      "urlLabel": "Play Console & App Store Connect",
+      "summary": "End-to-end management of store listings, policy compliance, build signing, and production rollouts for 4 Android and 4 iOS applications.",
+      "contributions": [
+        "Managed store listing metadata, screenshots, privacy declarations, and review resubmissions.",
+        "Maintained 5 production applications across OS-version updates and store policy changes.",
+        "Coordinated release builds and QA sign-offs across a 6-developer Flutter team."
+      ],
+      "tags": [
+        "Google Play Console",
+        "Apple Developer Console",
+        "CI/CD",
+        "Release Management"
+      ]
+    }
+  ]
+}
